@@ -1,0 +1,40 @@
+    <!-- ================= STATUS ================= -->
+    <div class="screen" id="screen-status">
+        <div class="topbar">
+            <div class="back-btn" onclick="back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <span class="topbar-title">📡 وضعیت سلف</span>
+            <div class="topbar-side"><span class="mini-diamond" id="miniDiamond1">—</span></div>
+        </div>
+
+        <div class="info-card fi fi-1">
+            <div class="card-accent accent-red"></div>
+            <div class="card-title"><span class="ti-ico">📊</span> وضعیت سلف شما</div>
+            <div class="info-row"><span class="key">🔄 وضعیت</span><span class="badge badge-red" id="statusBadge">غیرفعال</span></div>
+            <div class="info-row"><span class="key">💎 موجودی</span><span class="val val-amber" id="statusBalance">—</span></div>
+            <div class="info-row"><span class="key">📱 شماره</span><span class="val" id="statusPhone">—</span></div>
+            <div class="info-row"><span class="key">⏱ هزینه هر ساعت</span><span class="val">2 الماس</span></div>
+        </div>
+
+        <div class="info-card fi fi-2">
+            <div class="card-accent accent-amber"></div>
+            <div class="card-title"><span class="ti-ico">⏳</span> تحلیل هزینه</div>
+            <div class="cost-grid">
+                <div class="cost-item"><div class="c-val">2</div><div class="c-lbl">الماس / ساعت</div></div>
+                <div class="cost-item"><div class="c-val">48</div><div class="c-lbl">الماس / روز</div></div>
+                <div class="cost-item"><div class="c-val" id="daysLeft">—</div><div class="c-lbl">روز باقی‌مانده</div></div>
+            </div>
+            <div class="info-row" style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+                <span class="key">⏱ زمان دقیق باقی‌مانده</span>
+                <span class="val val-amber val-persian" id="timeLeftDetailed">—</span>
+            </div>
+        </div>
+
+        <div class="action-bar fi fi-3" style="margin-top:14px">
+            <button class="action-btn btn-diamonds" onclick="navigate('buydiamonds')" style="flex:2;">
+                <span class="btn-icon">💎</span> خرید الماس
+            </button>
+            <button class="action-btn btn-ghost" style="flex:1;max-width:110px" onclick="back()">بازگشت</button>
+        </div>
+    </div>

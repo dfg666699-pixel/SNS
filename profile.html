@@ -1,0 +1,32 @@
+    <!-- ================= PROFILE ================= -->
+    <div class="screen" id="screen-profile">
+        <div class="topbar">
+            <div class="back-btn" onclick="back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <span class="topbar-title">👤 پروفایل کاربری</span>
+            <div class="topbar-side"><span class="mini-diamond" id="miniDiamond4">—</span></div>
+        </div>
+
+        <div class="info-card fi fi-1">
+            <div class="card-accent accent-purple"></div>
+            <div class="card-title"><span class="ti-ico">✨</span> اطلاعات حساب</div>
+            <div class="info-row"><span class="key">🆔 آیدی عددی</span><span class="val" id="profileUID">—</span></div>
+            <div class="info-row"><span class="key">👤 یوزرنیم</span><span class="val" id="profileUsername">—</span></div>
+            <div class="info-row"><span class="key">📱 شماره</span><span class="val" id="profilePhone">—</span></div>
+            <div class="info-row"><span class="key">💎 موجودی الماس</span><span class="val val-amber" id="profileBalance">—</span></div>
+            <div class="info-row"><span class="key">📡 وضعیت سلف</span><span class="badge badge-red" id="profileBadge">غیرفعال</span></div>
+            <div class="info-row"><span class="key">⏱ هزینه هر ساعت</span><span class="val">2 الماس</span></div>
+        </div>
+
+        <div class="action-bar fi fi-2">
+            <button class="action-btn btn-profile" onclick="openPanel()">
+                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+                پنل سلف
+            </button>
+            <button class="action-btn btn-off" style="max-width:150px" onclick="confirmLogout()">
+                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+                خروج
+            </button>
+        </div>
+    </div>

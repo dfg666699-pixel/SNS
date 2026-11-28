@@ -1,0 +1,14 @@
+<!-- Confirm modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+        <div class="modal-icon" id="modalIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 id="modalTitle">آیا مطمئنی؟</h3>
+        <p id="modalText">این عملیات قابل بازگشت نیست.</p>
+        <div class="modal-actions">
+            <button class="action-btn btn-ghost" onclick="closeModal(false)">انصراف</button>
+            <button class="action-btn btn-off" id="modalConfirm" onclick="closeModal(true)">تأیید</button>
+        </div>
+    </div>
+</div>

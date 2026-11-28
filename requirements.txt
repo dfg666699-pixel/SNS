@@ -1,0 +1,27 @@
+# Core
+telethon==1.44.0
+gitpython
+https://github.com/New-dev0/Telethon-Patch/archive/main.zip
+python-decouple
+python-dotenv
+telegraph
+enhancer>=0.3.4
+requests
+aiohttp
+catbox-uploader
+tgcrypto
+
+# Database
+redis
+
+# Persian date
+jdatetime
+
+# Essential
+pytz
+pillow>=9.0.0
+beautifulsoup4
+apscheduler
+numpy>=1.21.2
+edge-tts
+Ephoto360

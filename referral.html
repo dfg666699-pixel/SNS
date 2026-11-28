@@ -1,0 +1,47 @@
+    <!-- ================= REFERRAL ================= -->
+    <div class="screen" id="screen-referral">
+        <div class="topbar">
+            <div class="back-btn" onclick="back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <span class="topbar-title">🔗 دعوت دوستان</span>
+            <div class="topbar-side"><span class="mini-diamond" id="miniDiamond2">—</span></div>
+        </div>
+
+        <div class="info-card fi fi-1">
+            <div class="card-accent accent-green"></div>
+            <div class="card-title"><span class="ti-ico">🎯</span> لینک اختصاصی شما</div>
+            <div class="copy-box" onclick="copyLink(this)" id="refLink">
+                <span class="copy-badge">برای کپی ضربه بزنید</span><br>
+                در حال بارگذاری…
+            </div>
+            <div class="action-bar" style="margin-top:6px">
+                <button class="action-btn btn-support" onclick="shareLink()">
+                    <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span>
+                    اشتراک‌گذاری در تلگرام
+                </button>
+            </div>
+        </div>
+
+        <div class="info-card fi fi-2">
+            <div class="card-accent accent-green"></div>
+            <div class="card-title"><span class="ti-ico">📈</span> آمار زیرمجموعه‌ها</div>
+            <div class="info-row"><span class="key">👥 تعداد کل</span><span class="val val-green"><span id="refCount">—</span> نفر</span></div>
+            <div class="info-row"><span class="key">🎁 الماس کسب‌شده</span><span class="val val-amber" id="refEarned">—</span></div>
+            <div class="ref-progress">
+                <div class="num" id="refCountBig">—</div>
+                <div class="txt">تا رسیدن به سطح <b>Gold</b> فقط <b id="refToGold">—</b> نفر دیگه دعوت کن!</div>
+            </div>
+        </div>
+
+        <div class="info-card fi fi-3">
+            <div class="card-accent accent-green"></div>
+            <div class="card-title"><span class="ti-ico">🎁</span> پاداش دوطرفه</div>
+            <p style="font-size:13px;color:var(--text-dim);line-height:1.9">
+                وقتی کاربر جدیدی با لینک شما وارد شود و
+                <b style="color:var(--green-2)">سلف خودش را فعال کند</b>،
+                هم شما <b style="color:var(--amber)" id="bonusPerRef">10</b> <b style="color:var(--amber)">الماس</b> دریافت می‌کنید،
+                هم خودش <b style="color:var(--amber)">10 الماس</b> هدیه می‌گیره.
+            </p>
+        </div>
+    </div>

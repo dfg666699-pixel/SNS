@@ -1,0 +1,1070 @@
+/* ================================================================
+   Hokm UI — Vexon Self — Redesign کامل v5
+   طراحی: میز بازی حرفه‌ای، کارت‌های بادبزنی مطابق HTML مرجع
+   هدر لاغر، افکت شکستن میز، چت بازی، اسم متحرک
+================================================================ */
+
+:root {
+    --hokm-green-1: #2a5a38;
+    --hokm-green-2: #1e4429;
+    --hokm-green-3: #14301c;
+    --hokm-gold:    #ffe08a;
+    --hokm-cyan:    #79f4ff;
+    --hokm-glow:    rgba(121,244,255,0.5);
+    --hokm-red:     #ff5555;
+    --hokm-blue:    #5599ff;
+    --hokm-card-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    --header-h: 90px;
+}
+
+/* ══════════════════════════════════════════════
+   بک‌گراند کلی
+══════════════════════════════════════════════ */
+body.hokm-standalone,
+#screen-hokm {
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.18)),
+        radial-gradient(ellipse at center, rgba(30,68,41,0.55) 0%, rgba(20,48,28,0.72) 55%, rgba(10,24,14,0.86) 100%),
+        url('../assets/hokm-ui/table-bg.jpg') center/cover no-repeat;
+    background-color: #12311b;
+    margin: 0;
+    padding: 0;
+}
+
+#screen-hokm {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   Loading screen
+══════════════════════════════════════════════ */
+.hokm-loading {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.hokm-loading .logo-n {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(12,26,18,0.65);
+    box-shadow: 0 0 0 10px rgba(255,255,255,0.03), 0 18px 40px rgba(0,0,0,0.4);
+    color: #fff; font-size: 42px; font-weight: 800;
+}
+
+.hokm-loading-text {
+    color: rgba(255,255,255,0.78);
+    font-size: 14px;
+}
+
+/* ══════════════════════════════════════════════
+   هدر حرفه‌ای و لاغر — کادر دار
+══════════════════════════════════════════════ */
+.hokm-header {
+    position: relative;
+    z-index: 10;
+    background: rgba(8, 20, 12, 0.82);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(3px);
+    padding: 6px 10px 5px;
+    user-select: none;
+}
+
+/* کادر حرفه‌ای دور هدر */
+.hokm-header-frame {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 6px 10px 5px;
+    background: rgba(0,0,0,0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ردیف اول: امتیاز تیم‌ها */
+.hokm-score-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.hokm-team-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.hokm-team-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.70);
+    font-weight: 600;
+}
+
+.hokm-team-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.hokm-vs-icon {
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+/* ردیف دوم: وضعیت بازی */
+.hokm-status-row {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.90);
+    font-weight: 600;
+    margin-bottom: 3px;
+    line-height: 1.35;
+}
+
+.hokm-status-row .hokm-turn-name {
+    color: var(--hokm-cyan);
+    font-weight: 800;
+}
+
+.hokm-status-row .hokm-my-turn {
+    color: #7dff9a;
+    font-weight: 800;
+}
+
+/* ردیف سوم: جایزه + خروج */
+.hokm-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.hokm-prize-label {
+    color: var(--hokm-gold);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hokm-leave-btn {
+    background: rgba(255,80,80,0.18);
+    border: 1px solid rgba(255,80,80,0.35);
+    color: #ffaaaa;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s;
+}
+.hokm-leave-btn:hover { background: rgba(255,80,80,0.30); }
+
+/* ══════════════════════════════════════════════
+   افکت شکستن میز — وقتی ترف بریده می‌شود
+══════════════════════════════════════════════ */
+.hokm-table-crack {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 0%, transparent 8%, rgba(255,255,255,0.08) 9%, transparent 12%),
+        linear-gradient(0deg, transparent 48%, rgba(255,255,255,0.06) 49%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 51%, transparent 52%),
+        linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.04) 49%, transparent 51%),
+        linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.04) 49%, transparent 51%),
+        linear-gradient(90deg, transparent 48%, rgba(255,255,255,0.06) 49%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.06) 51%, transparent 52%);
+}
+
+.hokm-table-crack.active {
+    opacity: 1;
+    animation: hokm-crack-anim 0.3s ease-out;
+}
+
+@keyframes hokm-crack-anim {
+    0%   { opacity: 0; transform: scale(0.9); }
+    30%  { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* ══════════════════════════════════════════════
+   میز بازی — تمام فضا
+══════════════════════════════════════════════ */
+.hokm-game-view {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 0px);
+    overflow: hidden;
+}
+
+/* میز */
+.hokm-table {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* خال حکم وسط میز */
+.hokm-trump-suit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity .4s ease;
+}
+
+.hokm-trump-suit.visible {
+    opacity: 0.28;
+}
+
+/* ══════════════════════════════════════════════
+   صندلی‌ها — شکل لوزی
+══════════════════════════════════════════════ */
+.hokm-seat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    z-index: 5;
+    transition: opacity .15s ease;
+}
+
+.hokm-seat.empty { opacity: 0.55; }
+.hokm-seat.left  { opacity: 0.40; }
+
+.hokm-seat-top {
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.hokm-seat-bottom {
+    bottom: clamp(118px, 24vw, 176px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+.hokm-seat-left {
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.hokm-seat-right {
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hokm-seat-top.me,
+.hokm-seat-top.turn,
+.hokm-seat-top.hakem {
+    transform: translateX(-50%);
+}
+.hokm-seat-bottom.me,
+.hokm-seat-bottom.turn,
+.hokm-seat-bottom.hakem {
+    transform: translateX(-50%);
+}
+.hokm-seat-left.me,
+.hokm-seat-left.turn,
+.hokm-seat-left.hakem {
+    transform: translateY(-50%);
+}
+.hokm-seat-right.me,
+.hokm-seat-right.turn,
+.hokm-seat-right.hakem {
+    transform: translateY(-50%);
+}
+
+/* آواتار */
+.hokm-seat-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid rgba(255,255,255,0.25);
+    background: rgba(60,80,70,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    transition: border-color .15s ease;
+}
+
+.hokm-seat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* نوبت — حلقه سبز */
+.hokm-seat.turn .hokm-seat-avatar {
+    border-color: var(--hokm-cyan);
+    box-shadow: 0 0 0 4px rgba(121,244,255,0.22), 0 6px 18px rgba(0,0,0,0.35);
+    animation: hokm-pulse 3s ease-in-out infinite;
+}
+
+@keyframes hokm-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(121,244,255,0.22), 0 6px 18px rgba(0,0,0,0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(121,244,255,0.35), 0 6px 18px rgba(0,0,0,0.35); }
+}
+
+/* حاکم — حلقه طلایی */
+.hokm-seat.hakem .hokm-seat-avatar {
+    border-color: var(--hokm-gold);
+    box-shadow: 0 0 0 3px rgba(255,224,138,0.25), 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* اسم بازیکن — با حرکت برای اسم‌های طولانی */
+.hokm-seat-name {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    background: rgba(0,0,0,0.58);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    max-width: 80px;
+    overflow: hidden;
+    backdrop-filter: blur(3px);
+    position: relative;
+}
+
+.hokm-seat-name-text {
+    white-space: nowrap;
+    display: inline-block;
+}
+
+/* ✅ انیمیشن حرکت اسم‌های طولانی */
+.hokm-seat-name-text.hokm-scroll-name {
+    animation: hokm-name-scroll 10s linear infinite;
+}
+
+@keyframes hokm-name-scroll {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(0); }
+    80%  { transform: translateX(calc(-100% + 60px)); }
+    100% { transform: translateX(0); }
+}
+
+.hokm-seat.empty .hokm-seat-name {
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+}
+
+/* تاج حاکم — دقیق زیر اسم */
+.hokm-crown {
+    font-size: 10px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.hokm-team-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.hokm-team-dot.red  { background: #ff5555; }
+.hokm-team-dot.blue { background: #5599ff; }
+
+/* ══════════════════════════════════════════════
+   کارت‌های روی میز (trick) — تصادفی، هر کارت خالش دیده بشه
+══════════════════════════════════════════════ */
+.hokm-trick-area {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hokm-trick-stack {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 140px;
+}
+
+.hokm-trick-card {
+    position: absolute;
+    width: 64px;
+    height: 90px;
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.50);
+    border: 1px solid rgba(0,0,0,0.15);
+    background: #fff;
+}
+
+.hokm-trick-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    border-radius: 6px;
+}
+
+.hokm-trick-card.winner {
+    box-shadow: 0 0 0 3px var(--hokm-gold), 0 12px 28px rgba(0,0,0,0.5);
+    transform: scale(1.05) !important;
+}
+
+/* ══════════════════════════════════════════════
+   انتخاب خال — وسط میز
+══════════════════════════════════════════════ */
+.hokm-suit-chooser {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    text-align: center;
+    width: 240px;
+}
+
+.hokm-suit-chooser-title {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.45);
+    padding: 6px 14px;
+    border-radius: 12px;
+}
+
+.hokm-suit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hokm-suit-btn {
+    background: rgba(8,20,12,0.82);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 14px 10px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    backdrop-filter: blur(4px);
+}
+
+.hokm-suit-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(14,32,20,0.90);
+    border-color: rgba(255,255,255,0.32);
+}
+
+.hokm-suit-btn .suit-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.hokm-suit-btn.red-suit  { color: #ff6b6b; border-color: rgba(255,107,107,0.30); }
+.hokm-suit-btn.black-suit { color: #e0e0e0; }
+
+/* ══════════════════════════════════════════════
+   کارت‌های دست — بادبزنی مطابق HTML مرجع
+   ✅ بخشی از کارت‌ها از پایین خارج از کادر باشه
+══════════════════════════════════════════════ */
+
+/* ================================================================
+   ✅ پروفایل کاربر پایین — دقیقاً مثل فایل مرجع
+   ================================================================ */
+
+.hokm-user-info {
+    position: absolute;
+    bottom: 2vw;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    text-align: center;
+    pointer-events: none;
+}
+
+.hokm-avatar {
+    width: 10vw;
+    height: 10vw;
+    max-width: 46px;
+    max-height: 46px;
+    background: #4a7ab5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.4vw solid #3a6aa5;
+    margin: 0 auto 0.8vw;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hokm-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.hokm-avatar svg {
+    width: 60%;
+    height: 60%;
+    fill: #c0d0e0;
+}
+
+.hokm-label {
+    background: rgba(0,0,0,0.78);
+    color: white;
+    padding: 1vw 3vw;
+    border-radius: 1vw;
+    font-size: 3vw;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 1vw;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ✅ کارت‌ها — اندازه دقیق مثل فایل مرجع */
+.hokm-fan-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60vw;
+    max-height: 430px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 8;
+    pointer-events: none;
+    overflow: visible !important;
+}
+
+.hokm-fan-container {
+    position: relative;
+    width: 100%;
+    height: 60vw;
+    max-height: 430px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: all;
+    overflow: visible !important;
+}
+
+.hokm-fan-card {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 23.5vw;
+    max-width: 122px;
+    height: 33.2vw;
+    max-height: 173px;
+    border-radius: 1.2vw;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: -2px -2px 8px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: 50% 100% !important;
+}
+
+.hokm-fan-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    border-radius: 1vw;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hokm-fan-card:hover:not(.disabled) {
+    box-shadow: 0 16px 36px rgba(0,0,0,0.55);
+    z-index: 15 !important;
+}
+
+.hokm-fan-card.selected {
+    box-shadow: 0 0 0 3px var(--hokm-cyan), 0 18px 36px rgba(0,0,0,0.55) !important;
+    z-index: 16 !important;
+}
+
+.hokm-fan-card.disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.hokm-fan-card.dragging {
+    opacity: 0.6;
+    z-index: 100 !important;
+}
+
+.hokm-fan-card.drag-over {
+    box-shadow: 0 0 0 3px var(--hokm-gold), 0 12px 28px rgba(0,0,0,0.5) !important;
+}
+
+/* ══════════════════════════════════════════════
+   پنل چت بازی — ریسپانسیو و جلوگیری از خروج از کادر
+══════════════════════════════════════════════ */
+.hokm-chat-panel {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: min(220px, 48vw);
+    z-index: 30;
+    pointer-events: auto;
+}
+
+.hokm-chat-header {
+    background: rgba(8,20,12,0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+
+.hokm-chat-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hokm-chat-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ff5a6f;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.22);
+}
+
+.hokm-chat-panel.has-unread .hokm-chat-header {
+    border-color: rgba(255,90,111,0.55);
+    box-shadow: 0 0 0 1px rgba(255,90,111,0.12);
+}
+
+.hokm-chat-toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hokm-chat-body {
+    background: rgba(8,20,12,0.88);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-bottom: none;
+    backdrop-filter: blur(4px);
+    border-radius: 0 0 0 0;
+}
+
+.hokm-chat-messages {
+    height: 120px;
+    overflow-y: auto;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: #fff;
+    scroll-behavior: auto;
+}
+
+.hokm-chat-messages::-webkit-scrollbar {
+    width: 3px;
+}
+.hokm-chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+}
+
+.hokm-chat-msg {
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+.hokm-chat-msg .hokm-chat-name {
+    font-weight: 700;
+    color: var(--hokm-cyan);
+    font-size: 10px;
+}
+
+.hokm-chat-msg.me {
+    background: rgba(121,244,255,0.10);
+}
+
+.hokm-chat-input-row {
+    display: flex;
+    gap: 3px;
+    padding: 4px 6px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+#hokmChatInput {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 11px;
+    font-family: inherit;
+    padding: 5px 8px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#hokmChatInput:focus {
+    border-color: rgba(255,255,255,0.25);
+}
+
+#hokmChatInput::placeholder {
+    color: rgba(255,255,255,0.40);
+}
+
+.hokm-chat-emoji-btn,
+.hokm-chat-send-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 6px;
+    flex-shrink: 0;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s;
+}
+
+.hokm-chat-emoji-btn:hover,
+.hokm-chat-send-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.hokm-chat-emoji-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 6px 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    max-height: 80px;
+    overflow-y: auto;
+}
+
+.hokm-emoji-item {
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 6px;
+    transition: background .15s;
+}
+
+.hokm-emoji-item:hover {
+    background: rgba(255,255,255,0.10);
+}
+
+/* ══════════════════════════════════════════════
+   لیست میزها
+══════════════════════════════════════════════ */
+.hokm-view {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 14px 12px 22px;
+}
+
+.hokm-hero {
+    text-align: center;
+    padding: 6px 6px 12px;
+}
+
+.hokm-hero h2 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+.hokm-hero-sub { color: rgba(255,255,255,0.70); font-size: 13px; }
+
+.hokm-balance {
+    background: rgba(11,24,16,0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.hokm-balance strong {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.hokm-tables-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.hokm-table-item {
+    background: rgba(11,24,16,0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.hokm-table-item.full { border-color: rgba(255,224,138,0.30); }
+.hokm-table-title { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.hokm-table-meta  { font-size: 12px; color: rgba(255,255,255,0.72); line-height: 1.6; }
+.hokm-table-meta strong { color: #fff; }
+
+.hokm-table-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hokm-create-card {
+    background: rgba(11,24,16,0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.hokm-create-card h3 { color: #fff; margin: 0 0 12px; font-size: 16px; }
+
+.hokm-amount-row,
+.hokm-rounds-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.hokm-rounds-row span { color: rgba(255,255,255,0.75); font-size: 12px; align-self: center; }
+
+.hokm-amt-chip,
+.hokm-rounds-chip,
+.hokm-mini-btn,
+.hokm-secondary-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff;
+    border-radius: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 9px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: background .1s;
+}
+
+.hokm-amt-chip:hover,
+.hokm-rounds-chip:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+
+.hokm-amt-chip.active,
+.hokm-rounds-chip.active {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.30);
+}
+
+.hokm-amount-input input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    margin-bottom: 12px;
+}
+
+.hokm-amount-input input::placeholder { color: rgba(255,255,255,0.45); }
+.hokm-amount-input input:focus { outline: none; border-color: rgba(255,255,255,0.28); }
+
+.hokm-primary-btn {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 14px;
+    padding: 13px 16px;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .15s;
+}
+
+.hokm-primary-btn:hover { transform: translateY(-1px); }
+.hokm-primary-btn:disabled { opacity: .50; cursor: not-allowed; }
+
+.hokm-minbet-info { color: rgba(255,255,255,0.60); font-size: 11px; text-align: center; margin-top: 8px; }
+
+/* ══════════════════════════════════════════════
+   نتیجه بازی
+══════════════════════════════════════════════ */
+.hokm-result-card {
+    background: rgba(11,24,16,0.60);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 24px 16px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.hokm-result-card h2 {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.hokm-result-winners {
+    margin-top: 16px;
+    border-radius: 14px;
+    padding: 14px;
+    background: rgba(0,0,0,0.18);
+    color: #fff;
+    line-height: 1.8;
+}
+
+.hokm-result-actions { margin-top: 16px; }
+
+/* ══════════════════════════════════════════════
+   Toast
+══════════════════════════════════════════════ */
+.toast {
+    position: fixed;
+    bottom: 160px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(10,22,14,0.92);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+    max-width: 90vw;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ══════════════════════════════════════════════
+   ریسپانسیو
+══════════════════════════════════════════════ */
+@media (max-width: 400px) {
+    .hokm-seat-avatar { width: 42px; height: 42px; font-size: 17px; }
+    .hokm-seat-name { font-size: 9px; padding: 2px 6px; max-width: 68px; }
+    .hokm-trick-card { width: 56px; height: 79px; }
+    .hokm-team-score { font-size: 18px; }
+    .hokm-chat-panel { width: min(170px, 50vw); }
+    .hokm-chat-messages { height: 100px; }
+    .hokm-label { font-size: 3.5vw; }
+}

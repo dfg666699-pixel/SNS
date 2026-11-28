@@ -1,0 +1,39 @@
+    <!-- ================= SUPPORT ================= -->
+    <div class="screen" id="screen-support">
+        <div class="topbar">
+            <div class="back-btn" onclick="back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <span class="topbar-title">💬 پشتیبانی</span>
+            <div class="topbar-side"><span class="mini-diamond" id="miniDiamond5">—</span></div>
+        </div>
+
+        <div class="info-card fi fi-1">
+            <div class="card-accent accent-blue"></div>
+            <div class="card-title"><span class="ti-ico">📝</span> پیام به پشتیبانی</div>
+            <p style="font-size:13px;color:var(--text-dim);line-height:1.85;margin-bottom:14px">
+                هرگونه سؤال، انتقاد یا پیشنهادت رو اینجا بنویس تا سریع بررسی بشه:
+            </p>
+            <textarea class="support-textarea" id="support-msg" placeholder="پیام خود را اینجا بنویسید..." maxlength="1000"></textarea>
+            <div style="text-align:left;font-size:11px;color:var(--text-muted);margin-bottom:10px;direction:ltr;" id="charCount">0 / 1000</div>
+            <div class="action-bar" style="margin-top:0">
+                <button class="action-btn btn-support" onclick="submitSupport()">
+                    <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                    ارسال
+                </button>
+                <button class="action-btn btn-ghost" style="max-width:110px" onclick="back()">لغو</button>
+            </div>
+        </div>
+
+        <div class="info-card fi fi-2">
+            <div class="card-accent accent-blue"></div>
+            <div class="card-title"><span class="ti-ico">📞</span> راه‌های ارتباطی</div>
+            <!-- این لینک‌ها از API واقعی (support_info) پر می‌شوند -->
+            <div class="info-row" id="supportAdminRow" style="cursor:pointer">
+                <span class="key">👨‍💻 ادمین</span>
+                <span class="val val-blue" id="supportAdminLink">در حال بارگذاری…</span>
+            </div>
+        </div>
+    </div>
+
+</div>

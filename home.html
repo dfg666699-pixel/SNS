@@ -1,0 +1,133 @@
+    <!-- ================= HOME ================= -->
+    <div class="screen active" id="screen-home">
+
+        <div class="hero">
+            <div class="logo-wrap fi fi-1">
+                <div class="logo-ring-dots"></div>
+                <div class="logo-ring-outer"></div>
+                <div class="logo-ring-inner"></div>
+                <div class="logo-v">
+                    <div class="logo-scan"></div>
+                    <span>V</span>
+                </div>
+            </div>
+            <div class="brand fi fi-2">
+                <h1>VEXON SELF</h1>
+                <p>U S E R B O T &nbsp;&middot;&nbsp; V 2</p>
+            </div>
+        </div>
+
+        <!-- Loading Box -->
+        <div class="loading-box fi fi-2" id="loadingBox">
+            <h2 id="loadingTitle">⏳ در حال اتصال به سرور</h2>
+            <p class="sub" id="loadingSub">لطفاً چند لحظه صبر کنید…</p>
+
+            <div class="audio-wave">
+                <div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+
+            <div class="progress-ring-wrap">
+                <div class="progress-ring" id="progressRing" style="--pct: 0%;">
+                    <div class="progress-ring-inner">
+                        <span class="pct-text" id="ringPct">0%</span>
+                        <span class="pct-label">STATUS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-msg" id="statusMsg">
+                <span id="typewriterText"></span>
+                <span class="cursor"></span>
+            </div>
+
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loadingBarFill"></div>
+            </div>
+
+            <div class="timer" id="timer">⏱ 00:00</div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" style="display:none;">
+
+            <div class="welcome-card fi fi-2">
+                <p class="greeting">✨ به Vexon Self خوش آمدید</p>
+                <p class="desc">🤖 با وکسون سلف، اکانت تلگرام‌ات ۲۴ ساعته آنلاین می‌مونه و دستیار هوشمند شخصی خودت رو داری. همیشه فعال، همیشه در دسترس.</p>
+                <div class="diamond-strip">
+                    <span class="lbl">💎 موجودی الماس</span>
+                    <span class="val" id="mainBalance">—</span>
+                </div>
+            </div>
+
+            <!-- Quick Access Grid -->
+            <div class="quick-grid fi fi-3">
+                <div class="quick-tile q-amber" onclick="navigate('buydiamonds')">
+                    <div class="q-ico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h4.5a2 2 0 010 4H9M15 14h-1"/></svg>
+                    </div>
+                    <div class="q-lbl">خرید الماس</div>
+                </div>
+                <div class="quick-tile q-green" onclick="navigate('referral')">
+                    <div class="q-ico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                    <div class="q-lbl">دعوت دوستان</div>
+                </div>
+                <div class="quick-tile q-red" onclick="navigate('status')">
+                    <div class="q-ico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 4.9a10 10 0 0114.2 0M8.5 8.5a5 5 0 017 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
+                    </div>
+                    <div class="q-lbl">وضعیت سلف</div>
+                </div>
+                <div class="quick-tile q-purple" onclick="navigate('profile')">
+                    <div class="q-ico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="q-lbl">پروفایل</div>
+                </div>
+                <div class="quick-tile q-violet" onclick="navigate('orders')">
+                    <div class="q-ico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                    </div>
+                    <div class="q-lbl">تاریخچه خریدها</div>
+                </div>
+            </div>
+
+            <!-- Power Toggle -->
+            <div class="power-wrap fi fi-3">
+                <div class="power-toggle off" id="powerToggle" onclick="togglePower()">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring pulse-ring-2"></div>
+                    <div class="power-inner">
+                        <svg id="powerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18.36 6.64a9 9 0 11-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+                        </svg>
+                        <span class="p-label" id="powerLabel">خاموش</span>
+                        <span class="p-sub" id="powerSub">برای روشن ضربه بزنید</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-card fi fi-4">
+                <div class="prog-header">
+                    <span class="prog-label">🔥 وضعیت کلی سلف</span>
+                    <span class="prog-pct" id="pct-lbl">0%</span>
+                </div>
+                <div class="prog-track">
+                    <div class="prog-fill" id="prog-fill"></div>
+                </div>
+                <div class="prog-steps">
+                    <div class="prog-step"><div class="step-dot" id="s1"></div><span class="step-lbl">ثبت‌نام</span></div>
+                    <div class="prog-step"><div class="step-dot" id="s2"></div><span class="step-lbl">اتصال</span></div>
+                    <div class="prog-step"><div class="step-dot" id="s3"></div><span class="step-lbl">فعال</span></div>
+                    <div class="prog-step"><div class="step-dot" id="s4"></div><span class="step-lbl">آنلاین</span></div>
+                </div>
+            </div>
+
+            <div class="page-footer fi fi-5">VEXON SELF · TELEGRAM MINI APP · V2.0</div>
+        </div>
+    </div>

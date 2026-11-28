@@ -1,0 +1,180 @@
+<!-- ================= HOKM (حکم) ================= -->
+<div class="screen" id="screen-hokm">
+
+    <!-- لودینگ / اتصال -->
+    <div id="hokmInit" class="hokm-loading">
+        <div class="logo-ring-dots"></div>
+        <div class="logo-ring-outer"></div>
+        <div class="logo-ring-inner"></div>
+        <div class="logo-n">
+            <span>ح</span>
+        </div>
+        <p class="hokm-loading-text">در حال اتصال به میز حکم...</p>
+    </div>
+
+    <!-- ── لیست میزهای فعال ───────────────────── -->
+    <div id="hokmTablesView" class="hokm-view" style="display:none">
+
+        <div class="hokm-hero">
+            <h2>🎴 میزهای حکم فعال</h2>
+            <p class="hokm-hero-sub">یک میز برای پیوستن یا ساختن میز جدید انتخاب کن</p>
+        </div>
+        <div class="hokm-balance">
+            <span>💎 موجودی:</span>
+            <strong id="hokmMyDiamonds">—</strong>
+        </div>
+        <div id="hokmTablesList" class="hokm-tables-list"></div>
+        <div class="hokm-create-card">
+            <h3>🎴 ساخت میز جدید</h3>
+            <div class="hokm-amount-row">
+                <button class="hokm-amt-chip active" data-amt="100">۱۰۰</button>
+                <button class="hokm-amt-chip" data-amt="500">۵۰۰</button>
+                <button class="hokm-amt-chip" data-amt="1000">۱۰۰۰</button>
+                <button class="hokm-amt-chip" data-amt="2000">۲۰۰۰</button>
+            </div>
+            <div class="hokm-amount-input">
+                <input type="number" id="hokmAmountInput" min="100" placeholder="مبلغ دلخواه (حداقل ۱۰۰)" inputmode="numeric">
+            </div>
+            <div class="hokm-rounds-row">
+                <span>🎯 تعداد دست:</span>
+                <button class="hokm-rounds-chip active" data-rounds="7">۷ دست</button>
+                <button class="hokm-rounds-chip" data-rounds="9">۹ دست</button>
+                <button class="hokm-rounds-chip" data-rounds="13">۱۳ دست</button>
+            </div>
+            <button class="hokm-primary-btn" id="hokmCreateBtn">🎴 ساخت میز و ورود</button>
+            <p class="hokm-minbet-info">حداقل ورودی هر بازیکن: <strong>۱۰۰ الماس</strong> · ⏱ لغو خودکار بعد از ۵ دقیقه</p>
+        </div>
+    </div>
+
+    <!-- ── صفحه بازی ────────────────────────── -->
+    <div id="hokmGameView" style="display:none; position:relative; height:100vh; overflow:hidden;">
+
+        <!-- هدر حرفه‌ای و لاغر -->
+        <div class="hokm-header" id="hokmHeader">
+            <div class="hokm-header-frame">
+                <div class="hokm-score-row">
+                    <div class="hokm-team-block">
+                        <span class="hokm-team-label">🔴 قرمز</span>
+                        <span class="hokm-team-score" id="hokmScoreRed">۰</span>
+                    </div>
+                    <div class="hokm-vs-icon">⚔️</div>
+                    <div class="hokm-team-block">
+                        <span class="hokm-team-label">🔵 آبی</span>
+                        <span class="hokm-team-score" id="hokmScoreBlue">۰</span>
+                    </div>
+                </div>
+                <div class="hokm-status-row" id="hokmStatusRow">⏳ در انتظار بازیکنان</div>
+                <div class="hokm-info-row">
+                    <span class="hokm-prize-label" id="hokmPrizeLabel">💎 —</span>
+                    <button class="hokm-leave-btn" id="hokmLeaveBtn" style="display:none">🚪 خروج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- میز بازی -->
+        <div class="hokm-table" id="hokmTable"
+             style="position:absolute; top:var(--header-h,90px); left:0; right:0; bottom:0;">
+
+            <!-- افکت شکستن میز -->
+            <div class="hokm-table-crack" id="hokmTableCrack"></div>
+
+            <!-- خال حکم وسط -->
+            <img class="hokm-trump-suit" id="hokmTrumpSuit" src="" alt="" style="display:none">
+
+            <!-- صندلی‌ها -->
+            <div class="hokm-seat hokm-seat-top empty" id="hokmSeat0">
+                <div class="hokm-seat-avatar"><span>👤</span></div>
+                <div class="hokm-seat-name"><span class="hokm-seat-name-text">⏳ خالی</span></div>
+            </div>
+            <div class="hokm-seat hokm-seat-right empty" id="hokmSeat1">
+                <div class="hokm-seat-avatar"><span>👤</span></div>
+                <div class="hokm-seat-name"><span class="hokm-seat-name-text">⏳ خالی</span></div>
+            </div>
+            <div class="hokm-seat hokm-seat-bottom" id="hokmSeat2">
+                <div class="hokm-seat-avatar" id="hokmYouAvatar"><span>👤</span></div>
+                <div class="hokm-seat-name"><span class="hokm-seat-name-text">You</span></div>
+            </div>
+            <div class="hokm-seat hokm-seat-left empty" id="hokmSeat3">
+                <div class="hokm-seat-avatar"><span>👤</span></div>
+                <div class="hokm-seat-name"><span class="hokm-seat-name-text">⏳ خالی</span></div>
+            </div>
+
+            <!-- کارت‌های روی میز (trick) -->
+            <div class="hokm-trick-area" id="hokmTrickArea">
+                <div class="hokm-trick-stack" id="hokmTrickStack"></div>
+            </div>
+
+            <!-- انتخاب خال -->
+            <div class="hokm-suit-chooser" id="hokmSuitChooser" style="display:none">
+                <div class="hokm-suit-chooser-title">🎯 نوع خال حکم را انتخاب کن</div>
+                <div class="hokm-suit-grid">
+                    <button class="hokm-suit-btn red-suit" data-suit="♦">
+                        <span class="suit-icon">♦️</span>خشت
+                    </button>
+                    <button class="hokm-suit-btn red-suit" data-suit="♥">
+                        <span class="suit-icon">♥️</span>دل
+                    </button>
+                    <button class="hokm-suit-btn black-suit" data-suit="♣">
+                        <span class="suit-icon">♣️</span>گشنیز
+                    </button>
+                    <button class="hokm-suit-btn black-suit" data-suit="♠">
+                        <span class="suit-icon">♠️</span>پیک
+                    </button>
+                </div>
+            </div>
+
+            <!-- کارت‌های fan + آواتار You -->
+            <div class="hokm-fan-area" id="hokmFanArea">
+                <div class="hokm-fan-container" id="hokmFanContainer">
+                </div>
+            </div>
+
+        </div><!-- /hokm-table -->
+
+        <!-- دکمه شروع -->
+        <div id="hokmActions" style="display:none; position:absolute; bottom:10px; left:12px; right:12px; z-index:20;">
+            <button class="hokm-primary-btn" id="hokmStartBtn" style="display:none">🚀 شروع بازی</button>
+            <button class="hokm-primary-btn" id="hokmSpectateBtn" style="display:none">👁 تماشای این میز</button>
+        </div>
+
+        <!-- پنل چت -->
+        <div class="hokm-chat-panel" id="hokmChatPanel">
+            <div class="hokm-chat-header" id="hokmChatHeader">
+                <span class="hokm-chat-title" id="hokmChatHeaderTitle">💬 چت بازی <span class="hokm-chat-badge" id="hokmChatBadge">0</span></span>
+                <button class="hokm-chat-toggle" id="hokmChatToggle">▼</button>
+            </div>
+            <div class="hokm-chat-body" id="hokmChatBody" style="display:none">
+                <div class="hokm-chat-messages" id="hokmChatMessages"></div>
+                <div class="hokm-chat-input-row">
+                    <input type="text" id="hokmChatInput" placeholder="پیام بنویس..." maxlength="200">
+                    <button class="hokm-chat-emoji-btn" id="hokmChatEmojiBtn">😊</button>
+                    <button class="hokm-chat-send-btn" id="hokmChatSendBtn">➤</button>
+                </div>
+                <div class="hokm-chat-emoji-bar" id="hokmChatEmojiBar" style="display:none">
+                    <span class="hokm-emoji-item">😀</span><span class="hokm-emoji-item">😂</span>
+                    <span class="hokm-emoji-item">😍</span><span class="hokm-emoji-item">🤔</span>
+                    <span class="hokm-emoji-item">👍</span><span class="hokm-emoji-item">👎</span>
+                    <span class="hokm-emoji-item">🎉</span><span class="hokm-emoji-item">🔥</span>
+                    <span class="hokm-emoji-item">💀</span><span class="hokm-emoji-item">🤯</span>
+                    <span class="hokm-emoji-item">😅</span><span class="hokm-emoji-item">😎</span>
+                    <span class="hokm-emoji-item">🥳</span><span class="hokm-emoji-item">😭</span>
+                    <span class="hokm-emoji-item">🙏</span><span class="hokm-emoji-item">👏</span>
+                    <span class="hokm-emoji-item">💯</span>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /hokmGameView -->
+
+    <!-- ── نتیجه بازی ───────────────────────── -->
+    <div id="hokmResultView" class="hokm-view" style="display:none">
+        <div class="hokm-result-card" id="hokmResultCard">
+            <h2 id="hokmResultTitle">🏆 پایان بازی</h2>
+            <div id="hokmResultDetails"></div>
+            <div class="hokm-result-actions">
+                <button class="hokm-primary-btn" id="hokmResultBackBtn">↩ بازگشت به لیست میزها</button>
+            </div>
+        </div>
+    </div>
+
+</div>
